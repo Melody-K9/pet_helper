@@ -343,13 +343,13 @@ function simulate(which){
   const h=state.helps.find(h=>h.id===id);if(['resolved','withdrawn'].includes(h.status))return fail('This question is closed.');
   if(which==='help-reply'){
    if(h.studyStage||h.messages.some(m=>m.studyStep==='clarification'))return fail('Clarification has already been sent to this question.');
-   h.messages.push({by:h.person||'Mei',text:'Where exactly is the kitten? What have you noticed about its movement, surroundings, and any other cats nearby? Please describe what you can see without disturbing it.',time:'Just now',studyStep:'clarification'});
+   h.messages.push({by:h.person||'Mei',text:'We can first clarify what the construction will affect before deciding whether relocation is needed. Does the notice show exactly which area will be fenced off? Do you know anyone who regularly cares for this cat, or can you contact the building management?',time:'Just now',studyStep:'clarification'});
    h.studyStage='clarification';h.studyReplyIndex=h.messages.length-1;result='Clarification request received';
   }else{
    if(h.studyStage==='guidance')return fail('Follow-up guidance has already been sent.');
    const i=h.messages.findIndex(m=>m.studyStep==='clarification');if(i<0)return fail('Send the clarification request first.');
    if(!h.messages.slice(i+1).some(m=>m.by==='You'&&(m.text?.trim()||m.photo)))return fail('The participant must send additional information first.');
-   h.messages.push({by:h.person||'Mei',text:'Thank you for the extra details. These observations alone do not confirm whether the kitten needs to be moved. The next step is to share the location and your observations with a local animal-rescue service for an assessment. Tell them if you notice any immediate danger. You can keep this question open if you still need support.',time:'Just now',studyStep:'guidance'});
+   h.messages.push({by:h.person||'Mei',text:'We still need to confirm the fencing boundary and any existing care arrangements before deciding whether the cat needs to be moved. Please ask building management whether the cat will still be able to enter and leave, whether its usual resting spot will be blocked, and whether they know a regular carer. You do not need to catch the cat yourself or commit to taking it home. If relocation is needed, we can then contact people with trapping and placement experience to discuss a plan. You can add the management reply here when you have it.',time:'Just now',studyStep:'guidance'});
    h.studyStage='guidance';result='Follow-up guidance received';
   }
   h.status='reply';h.unread=true;h.updated='Just now · New response';notify('A response to your question',h.title,'/help/'+id);
