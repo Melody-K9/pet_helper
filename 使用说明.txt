@@ -1,0 +1,29 @@
+Pet Helper 高保真原型 · 12月6日更新
+
+直接打开 Pet-Helper-HiFi.html；已打开旧页面请刷新。
+手机测试请通过部署后的链接访问。
+GitHub Pages：解压上传包，将 index.html 和 .nojekyll 放到现有发布目录，覆盖旧文件；不要只上传 ZIP。
+
+本次更新：
+1. SOS 其他求助选项统一为56px高、左右内边距12px、组件间距12px、12px圆角；页面与弹窗同步。弹窗内宽度随容器适配，Back to SOS 保留黄底黑字。
+2. Tasks 等级说明为 can do:，风险范围随演示等级变化。
+3. 已取消真实地图、设备定位、经纬度输入及在线地图依赖。位置入口使用本地演示位置选择；SOS 保持演示地图。
+4. Create case 的 More info 折叠和选填规则保留；创建案例后自动关注。
+
+字体、图标、照片和演示地图均已嵌入 HTML，可直接转发文件。
+Demo controls 在原型窗口外，手机向下滚动即可操作。所有警报、电话、付款和消息均为模拟，不会实际发出。
+每位参与者测试前使用 Reset sample data 清空个人演示记录。不同设备之间不实时同步。
+本版尚未自动上传或部署。原灰阶版未覆盖。
+本轮界面修订：
+- Join tasks 三个筛选控件统一字号，时间及地点增加下箭头。
+- 无协调者卡片 View details 使用黑色文字。
+- 动物详情返回按钮在原型窗口左上角悬浮，滚动后仍可返回。
+- SOS 的 Cancel SOS 不显示下划线。
+- Get help 的 View all、模拟位置选择的 Pick on map 去掉下划线并加粗。
+- New post 的 Linked case 支持输入名字或编号检索、选择及清除；帖子详情仍保留关联案例卡片。
+- 移除 Home 点击后的圆圈动效，保留导航选中样式。
+动物详情更新：Timeline／Donations 已移到 Current needs & tasks 前面，任务模块位于页面下方；底部按钮改为 View available tasks，点击滚动到任务模块。
+动物详情模块间距已统一为23px，与 Updated 到 Coordination 标题的间距一致，并去除叠加空白。
+记录与任务模块间距现为28px；Timeline／Donations 根据内容高度自适应，并有平滑伸缩与轻微横向切换动效。
+已修复 Donations 空状态切换时的文字闪动与位移，保留面板高度伸缩。
+More info 栏已按44px高度、52px展开入口、8px提示间距调整，并加入240ms展开收起动效。
